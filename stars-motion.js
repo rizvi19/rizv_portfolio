@@ -1,8 +1,9 @@
 (()=>{
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const c=document.getElementById('starCanvas');
   if(!c) return;
   const x=c.getContext('2d',{alpha:true});
+  if (!x) return;
   let d=Math.min(devicePixelRatio||1,2),seed=1947,stars=[],scrollDepth=0;
   const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
   function build(){
@@ -34,7 +35,13 @@
       x.beginPath();x.fillStyle=s.warm?`rgba(244,223,181,${a})`:`rgba(220,228,242,${a})`;x.arc(xx,yy,s.r,0,Math.PI*2);x.fill();
       if(s.r>1.2){x.strokeStyle=`rgba(240,224,192,${a*.20})`;x.lineWidth=.6;x.beginPath();x.moveTo(xx-3.2,yy);x.lineTo(xx+3.2,yy);x.moveTo(xx,yy-3.2);x.lineTo(xx,yy+3.2);x.stroke();}
     }
-    requestAnimationFrame(draw);
+    if (!reducedMotion.matches) requestAnimationFrame(draw);
   }
-  addEventListener('resize',build);build();requestAnimationFrame(draw);
+  function resize(){
+    build();
+    if (reducedMotion.matches) draw();
+  }
+  addEventListener('resize',resize);
+  resize();
+  if (!reducedMotion.matches) requestAnimationFrame(draw);
 })();

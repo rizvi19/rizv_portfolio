@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shahriar Rizvi | Post-Quantum Cryptography &amp; Hardware Architecture</title>
   <meta name="description" content="Shahriar Rizvi studies post-quantum cryptography and efficient hardware architecture. Seeking Fall 2027 PhD opportunities in the United States.">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#090a0f">
   <link rel="canonical" href="https://rizv.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rizv.dev/">
@@ -13,11 +13,13 @@
   <meta property="og:description" content="Research interests in post-quantum cryptography, FPGA design, and computer architecture. Seeking Fall 2027 PhD opportunities.">
   <meta property="og:image" content="https://rizv.dev/assets/shahriar-rizvi-portrait.png">
   <meta property="og:image:alt" content="Portrait of Shahriar Rizvi">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23173f33'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23fffefa'%3ESR%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090a0f'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d3ab63' stroke-width='2'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Arial,sans-serif' font-size='21' font-weight='700' fill='%23f0ca80'%3ESR%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap">
-  <link rel="stylesheet" href="/portfolio.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="/portfolio.css?v=dark">
+  <script src="/stars-motion.js?v=dark" defer></script>
+  <script src="/scroll-progress.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,6 +40,8 @@
   </script>
 </head>
 <body>
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
   <a class="skip" href="#top">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -60,7 +64,7 @@
       <div class="wrap hero-inner">
         <div class="hero-heading">
           <p class="eyebrow">Seeking Fall 2027 PhD opportunities</p>
-          <h1 id="name">Shahriar Rizvi</h1>
+          <h1 id="name">Shahriar <span>Rizvi</span></h1>
         </div>
         <figure class="portrait">
           <img src="/assets/shahriar-rizvi-portrait.png" width="1086" height="1448" fetchpriority="high" decoding="async" alt="Portrait of Shahriar Rizvi">
